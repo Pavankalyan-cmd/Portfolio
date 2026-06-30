@@ -1,44 +1,97 @@
+import React, { useState } from "react";
+
 export default function Contact() {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("");
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) {
+      setStatus("Please fill in all fields.");
+      return;
+    }
+    // Simulate API request
+    setStatus("Sending...");
+    setTimeout(() => {
+      setStatus("Thank you! Your message has been sent successfully.");
+      setFormData({ name: "", email: "", message: "" });
+    }, 1200);
+  };
+
   return (
     <div className="container-fluid mt-5" id="contact">
       <h1 className="project-title mx-4">Contact Me</h1>
-      <div class="lines"></div>
+      <div className="lines"></div>
+      
       <div className="contact">
         <div className="contact1">
           <img
-            src="https://i.postimg.cc/d3V3P1ND/04-04-4.jpg"
-            alt="contact"
-          ></img>
+            src="/contact_glow.jpg"
+            alt="Contact Illustration"
+          />
         </div>
         <div className="contact2">
-          <h2 className="contact-title">Get in Touch</h2>
-          <p
-            className="contact-text "
-            style={{ textAlign: "justify", color: "black" }}
-          >
-            If you have any questions or just want to say hi, feel free to drop
-            a message. I'll try my best to get back to you!
+          <h2 className="contact-title text-white">Get in Touch</h2>
+          <p className="contact-text">
+            Have a project in mind, an opportunity, or just want to connect? Drop a message below and I will get back to you as soon as possible!
           </p>
-          <form>
-            <input
-              type="text"
-              className="input my-3"
-              placeholder="Name "
-            ></input>
+          
+          <form onSubmit={handleSubmit}>
+            <div className="mb-3">
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                className="input"
+                placeholder="Your Name"
+                required
+              />
+            </div>
 
-            <input
-              type="email"
-              className="input my-3"
-              placeholder="Email"
-            ></input>
+            <div className="mb-3">
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="input"
+                placeholder="Your Email"
+                required
+              />
+            </div>
 
-            <textarea
-              className="input col-3 my-3   "
-              placeholder="Message"
-            ></textarea>
+            <div className="mb-3">
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                className="input"
+                placeholder="Your Message"
+                required
+              ></textarea>
+            </div>
 
-            <button type="submit" className="btn3 my-3">
-              Send
+            {status && (
+              <p
+                style={{
+                  color: status.includes("success") ? "#00f2fe" : "#ff5858",
+                  fontWeight: "600",
+                  fontSize: "0.95rem",
+                  marginTop: "0.5rem"
+                }}
+              >
+                {status}
+              </p>
+            )}
+
+            <button type="submit" className="btn3">
+              Send Message
             </button>
           </form>
         </div>

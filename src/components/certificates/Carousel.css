@@ -13,7 +13,7 @@
   color: #fff;
   display: grid;
   place-items: center;
-  min-height: 100vh;
+  min-height: 30rem;
 }
 
 .carousel {
@@ -110,7 +110,7 @@
   width: 5rem;
   border-radius: 50%;
   border: 1px solid currentColor;
-  color: black;
+  color: var(--text-main);
   cursor: pointer;
 }
 .carousel__btn svg {
@@ -118,7 +118,7 @@
   width: 1rem;
 }
 .carousel__btn:hover {
-  color: orangered;
+  color: var(--clr-cyan);
 }
 
 /* Responsive Design */
